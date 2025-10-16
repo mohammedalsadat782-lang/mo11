@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مرحبا بكم في موقع محمد السادات</title>
+  <style>
+    :root{
+      --bg:#0f1724; /* dark navy */
+      --card:#0b1220;
+      --accent:#06b6d4; /* teal */
+      --muted:#94a3b8;
+      --glass: rgba(255,255,255,0.03);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    html,body{height:100%;}
+    body{
+      margin:0;
+      background: linear-gradient(180deg,var(--bg) 0%, #071021 100%);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.6;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+    .container{max-width:980px;width:100%;}
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:28px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;
+    }
+    .logo{
+      width:56px;height:56px;border-radius:12px;background:var(--glass);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;color:var(--accent);box-shadow:0 6px 18px rgba(2,6,23,0.6);
+    }
+    nav a{color:var(--muted);text-decoration:none;margin-left:12px}
+    .hero{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:28px;border-radius:14px;box-shadow:0 10px 30px rgba(2,6,23,0.6);
+      display:flex;gap:24px;align-items:center;
+    }
+    .hero .text{flex:1}
+    h1{margin:0 0 8px 0;font-size:28px}
+    p.lead{margin:0;color:var(--muted)}
+    .cta{margin-top:18px;display:flex;gap:12px}
+    .btn{
+      padding:10px 16px;border-radius:10px;border:0;cursor:pointer;font-weight:600
+    }
+    .btn-primary{background:linear-gradient(90deg,var(--accent),#3b82f6);color:#042027}
+    .btn-secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+    .info{width:260px;padding:18px;border-radius:12px;background:rgba(255,255,255,0.02);}
+    footer{margin-top:18px;text-align:center;color:var(--muted);font-size:13px}
+    /* responsive */
+    @media (max-width:720px){
+      .hero{flex-direction:column;align-items:flex-start}
+      .info{width:100%}
+      nav{display:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">م</div>
+        <div>
+          <div style="font-weight:700">محمد السادات</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:2px">مرحباً بكم في موقعي الشخصي</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">عنّي</a>
+        <a href="#services">خدمات</a>
+        <a href="#contact">تواصل</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="text">
+          <h1>مرحبا بكم في موقع <span style="color:var(--accent)">محمد السادات</span></h1>
+          <p class="lead">هذا موقع تعريفي يحتوي على معلومات عني، أعمالي، وكيفية التواصل معي. الصفحة مبنية بعناية لتكون بسيطة، سريعة، ومتوافقة مع الهواتف.</p>
+          <div class="cta">
+            <button class="btn btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">تواصل معي</button>
+            <button class="btn btn-secondary" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">اعرف المزيد</button>
+          </div>
+        </div>
+        <aside class="info">
+          <strong>معلومات سريعة</strong>
+          <ul style="padding-left:18px;margin-top:10px;color:var(--muted)">
+            <li>مطور / مصمم / هاوٍ للتقنية</li>
+            <li>متاح للعمل الحر والمشاريع</li>
+            <li id="status">حالة الموقع: نشط</li>
+          </ul>
+        </aside>
+      </section>
+
+      <section id="about" style="margin-top:22px;background:transparent;padding:18px;border-radius:10px;">
+        <h2 style="margin:0 0 8px 0">عنّي</h2>
+        <p style="color:var(--muted);margin:0 0 12px 0">اسمي محمد السادات — هنا يمكنك كتابة نبذة تعريفية قصيرة عن خلفيتك، مهاراتك، وخبراتك المهنية.</p>
+      </section>
+
+      <section id="services" style="margin-top:12px;padding:18px;background:rgba(255,255,255,0.01);border-radius:10px;">
+        <h3 style="margin:0 0 8px 0">خدمات</h3>
+        <p style="color:var(--muted);margin:0">تضمّن خدمات برمجة، تصميم واجهات، استشارات تقنية أو أي خدمات أخرى تقدمها.</p>
+      </section>
+
+      <section id="contact" style="margin-top:14px;padding:18px;background:rgba(255,255,255,0.01);border-radius:10px;">
+        <h3 style="margin:0 0 8px 0">تواصل</h3>
+        <form onsubmit="event.preventDefault(); alert('تم إرسال النموذج (توضيحي)');" style="display:flex;flex-direction:column;gap:10px;">
+          <input type="text" placeholder="الاسم" required style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit">
+          <input type="email" placeholder="البريد الإلكتروني" required style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit">
+          <textarea placeholder="رسالتك" rows="4" style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit"></textarea>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-primary" type="submit">أرسل</button>
+            <button class="btn btn-secondary" type="button" onclick="this.form.reset();">إلغاء</button>
+          </div>
+        </form>
+      </section>
+
+      <footer>
+        &copy; <span id="year"></span> محمد السادات — جميع الحقوق محفوظة
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // تحديث السنة الحالية
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
